@@ -1,0 +1,26 @@
+git reset --hard <commit id>   #回退到历史的版本，需要的是该版本对应的commit id 
+git revert <commit id> #反向提交，抵消对应的commit id 的提交，相当于删除
+git diff <commit id> <commit id>  #比较2次提交的差异
+git show <commit id> #查看当前commit 的内容
+
+'''
+main/master 主干
+通过branch 新建分支feature
+
+main/master和feature的内容与修改互不影响
+
+等所有内容修改完可以通过git merge feature  将feature的内容合并进main/master
+
+'''
+
+'''
+解决冲突：当主干and分支，或者2个分支修改了同一个代码的同一行，在merge时git无法确认保留哪个版本，需要人工确认'''
+
+工作区 working directory-----本地文件夹
+local repository  本地仓库   在文件改动并commit之后提交到的地方
+remote repository 远端仓库
+
+git clone  把远端仓库文件保存到本地（会新建文件夹）
+git add  +  git commit  本地文件夹的改动提交到本地仓库    git push  把本地仓库的改动推送到远端仓库
+git pull  把远端仓库的改动更新并合并到本地  ---->相当于git fetch  +  git merge   (不会新建文件夹)
+  
